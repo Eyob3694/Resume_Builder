@@ -6,6 +6,7 @@ class CreateView:
         self.skille = skilles
         self.education = education
     def display(self):
+
         print("========== Resume Information ==========")
         for key, value in self.resume.items():
             print(f"{key}: {value}")
@@ -14,12 +15,16 @@ class CreateView:
             print(f"Skill {index}: {skill}")
         print("+++++++++ Education Information +++++++++++++")
         for index,edu in enumerate(self.education, start=1):
-            print(f"Education {index}: {edu}") 
+            print(f"Education Record {index}:")
+            for key, value in edu.items():
+                print(f"{key}: {value}")
+
 class Main:
     def __init__(self):
         self.personal_information = {}
         self.Skills = []
         self.education = []
+        
         self.p = CreateView(self.personal_information,self.Skills, self.education)
         
     def mainu(self):
@@ -47,16 +52,26 @@ class Main:
                                       print("it can be empty")
                                       continue
                                    if inp_t.lower() == "no":
-                                      break
+                                       break
                                    self.Skills.append(inp_t)
+
+                               self.education_record = {}
                                while True:
-                                    inp_t = input(("Enter your Education(no for quit): "))
-                                    if inp_t.strip() == "":
-                                        print("it can be empty")
-                                        continue
-                                    if inp_t.lower() == "no":
-                                        break
-                                    self.education.append(inp_t)
+                                     self.education_record = {}
+                                     for x in ["institution", "qualification", "year_of_passing"]:
+
+                                        inp_t = input(f"Enter your {x}: ")
+
+                                        if inp_t.strip() == "":
+                                            print("It cannot be empty!")
+                                            continue
+
+                                        self.education_record[x] = inp_t
+
+                                     self.education.append(self.education_record)
+                                     cont = input("Do you want to add another education record? (yes/no): ")
+                                     if cont.lower() != "yes":
+                                         break
 
                            elif ip  == 2:
                               self.p.display()
